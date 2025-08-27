@@ -1,0 +1,209 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Claude Code Usage & Cost Monitoring",
+    "tags": ["claude", "ai", "cost", "usage"],
+    "style": "dark",
+    "timezone": "browser",
+    "editable": true,
+    "hideControls": false,
+    "graphTooltip": 1,
+    "time": {
+      "from": "now-6h",
+      "to": "now"
+    },
+    "timepicker": {
+      "refresh_intervals": ["30s", "1m", "5m", "15m", "30m", "1h"],
+      "time_options": ["5m", "15m", "1h", "6h", "12h", "24h", "2d", "7d", "30d"]
+    },
+    "refresh": "30s",
+    "panels": [
+      {
+        "id": 1,
+        "title": "💰 Total Cost (USD)",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "claude_code_cost_usage_total",
+            "legendFormat": "Total Cost"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "steps": [
+                {"color": "green", "value": null},
+                {"color": "yellow", "value": 5},
+                {"color": "red", "value": 20}
+              ]
+            },
+            "unit": "currencyUSD"
+          }
+        },
+        "gridPos": {"h": 6, "w": 6, "x": 0, "y": 0}
+      },
+      {
+        "id": 2,
+        "title": "🔤 Total Tokens Used",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "claude_code_token_usage_total",
+            "legendFormat": "Total Tokens"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "steps": [
+                {"color": "green", "value": null},
+                {"color": "yellow", "value": 50000},
+                {"color": "red", "value": 100000}
+              ]
+            },
+            "unit": "short"
+          }
+        },
+        "gridPos": {"h": 6, "w": 6, "x": 6, "y": 0}
+      },
+      {
+        "id": 3,
+        "title": "⏱️ Active Time (Hours)",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "claude_code_active_time_total / 3600",
+            "legendFormat": "Active Hours"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "steps": [
+                {"color": "green", "value": null},
+                {"color": "yellow", "value": 2},
+                {"color": "red", "value": 6}
+              ]
+            },
+            "unit": "h"
+          }
+        },
+        "gridPos": {"h": 6, "w": 6, "x": 12, "y": 0}
+      },
+      {
+        "id": 4,
+        "title": "📊 Sessions Today",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "increase(claude_code_sessions_total[24h])",
+            "legendFormat": "Sessions"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "steps": [
+                {"color": "green", "value": null},
+                {"color": "yellow", "value": 10},
+                {"color": "red", "value": 25}
+              ]
+            },
+            "unit": "short"
+          }
+        },
+        "gridPos": {"h": 6, "w": 6, "x": 18, "y": 0}
+      },
+      {
+        "id": 5,
+        "title": "💸 Cost Over Time",
+        "type": "timeseries",
+        "targets": [
+          {
+            "expr": "rate(claude_code_cost_usage_total[5m]) * 300",
+            "legendFormat": "Cost Rate ($/5min)"
+          },
+          {
+            "expr": "claude_code_cost_usage_total",
+            "legendFormat": "Cumulative Cost"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "currencyUSD"
+          }
+        },
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 6}
+      },
+      {
+        "id": 6,
+        "title": "🚀 Token Usage Rate",
+        "type": "timeseries",
+        "targets": [
+          {
+            "expr": "rate(claude_code_token_usage_total[1m]) * 60",
+            "legendFormat": "Tokens/minute"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "short"
+          }
+        },
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 6}
+      },
+      {
+        "id": 7,
+        "title": "⚡ Usage Intensity Heatmap",
+        "type": "heatmap",
+        "targets": [
+          {
+            "expr": "rate(claude_code_token_usage_total[1h])",
+            "legendFormat": "Token Usage Rate"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 24, "x": 0, "y": 14}
+      },
+      {
+        "id": 8,
+        "title": "🎯 Daily Usage Summary",
+        "type": "table",
+        "targets": [
+          {
+            "expr": "increase(claude_code_cost_usage_total[24h])",
+            "legendFormat": "Cost Today"
+          },
+          {
+            "expr": "increase(claude_code_token_usage_total[24h])",
+            "legendFormat": "Tokens Today"
+          },
+          {
+            "expr": "increase(claude_code_active_time_total[24h]) / 3600",
+            "legendFormat": "Hours Today"
+          }
+        ],
+        "gridPos": {"h": 6, "w": 24, "x": 0, "y": 22}
+      }
+    ]
+  },
+  "folderId": null,
+  "overwrite": false
+}
